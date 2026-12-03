@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP FICO – Day 1</title>
+<meta name="description" content="SAP FICO Day 1: each topic opens with a big picture and a hands-on example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@400..700&display=swap">
+<style>
+:root{--ink:#0E1A3A;--ink2:#18284F;--paper:#F5F6FB;--card:#FCFCFF;--line:#DDE1F2;--body:#4A5578;--blue:#3D5AFE;--orange:#FF9F1C;--sky:#C5CCE8;--green:#0B7A43;--red:#B3261E;--teal:#0E8F83;--purple:#6A1B9A}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:18px}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.12}
+a{color:var(--blue)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(14,26,58,.96)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:#fff;font-size:22px;text-decoration:none}
+.brand span{color:var(--orange)}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.links a{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600;padding-bottom:2px}
+.links a:hover,.links a:focus{color:#fff}
+.links a.cur{color:#fff;border-bottom:2px solid var(--orange)}
+.hero{background:var(--ink);padding:32px 0;min-height:calc(100vh - 60px);align-items:center}.hero .wrap{width:100%}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:2px;color:var(--blue);margin-bottom:10px}
+.btn{display:inline-block;background:var(--orange);color:var(--ink);font-weight:600;padding:12px 22px;border-radius:12px;text-decoration:none;margin:0 10px 10px 0;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.sm{padding:9px 16px;font-size:15px;margin:0 8px 8px 0}
+.btn.alt{background:var(--blue);color:#fff}
+.btn.lt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pg{display:none}.pg.show{display:block}.hero.pg.show{display:flex}
+.pagehead{padding:48px 24px 8px}
+.pagehead h1{font-size:clamp(34px,5vw,54px)}
+.pagehead p{color:var(--body);font-size:19px;margin-top:8px}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:24px 0 40px}
+.tcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:8px}
+.tcard:hover,.tcard:focus{border-color:var(--blue);transform:translateY(-4px)}
+.tcard .no{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:15px;color:var(--blue)}
+.tcard h3{font-size:22px}
+.tcard .go{font-weight:600;color:var(--orange);font-size:15px;margin-top:auto}
+.tp{padding:24px 0 8px}
+.tp h2{font-size:clamp(28px,4vw,44px);margin-bottom:6px}
+.tp .src{color:var(--body);font-size:15px;margin-bottom:18px}
+.pic{width:100%;height:auto;display:block;border-radius:24px;margin:8px 0 22px}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+.lead{font-size:20px;color:var(--ink);max-width:880px;margin-bottom:18px}
+.lab{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start;margin-top:10px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px}
+.analogy{background:var(--orange);color:var(--ink);border-radius:16px;padding:16px 20px;font-weight:600;margin:18px 0}
+.steps{padding-left:20px;color:var(--body)}
+.steps li{margin-bottom:6px}
+.out{font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:600;margin:12px 0 4px}
+.muted{color:var(--body);font-size:16px}
+.note{font-size:14px;color:var(--body);margin-top:10px}
+.exh{display:inline-block;background:var(--blue);color:#fff;font-weight:600;font-size:13px;letter-spacing:1px;padding:4px 12px;border-radius:999px;margin:18px 0 8px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.ctrl label{font-weight:600;font-size:15px}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--blue)}
+select{font:inherit;font-size:15px;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.seg button{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 14px;font-weight:600;font-size:15px;cursor:pointer;margin-right:6px;margin-bottom:6px;font-family:inherit}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:6px}
+.st{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink);opacity:.5;transition:all .3s;font-size:14px}
+.st b{display:block;font-size:15px}
+.st.on{opacity:1;border-color:var(--orange);background:#FFF4DF;transform:translateY(-3px)}
+.st.done{opacity:1;border-color:var(--green);background:#E6F6EC}
+.erpbar{background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:600;margin-bottom:12px;transition:background .3s}
+.erpbar.pulse{background:var(--blue)}
+.erpbar small{display:block;color:var(--sky);font-weight:400}
+table.t{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+table.t th{background:var(--ink);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+table.t td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;background:#fff;color:var(--ink)}
+table.t td.k{font-weight:600;background:#EEF0FA}
+.je{border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);padding:10px 14px;margin-bottom:10px;animation:pop .35s ease-out}
+.je .l{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:2px 0}
+.je .cr{padding-left:22px;color:var(--body)}
+@keyframes pop{from{transform:scale(.96);opacity:.2}to{transform:none;opacity:1}}
+.chk{font-weight:600;margin:8px 0;font-size:15px}
+.bar{height:28px;border-radius:8px;margin:6px 0;display:flex;align-items:center;padding:0 10px;color:#fff;font-weight:600;font-size:14px;transition:width .4s;min-width:70px;white-space:nowrap}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:34px;font-weight:700}
+.nb{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.nbx{border:2px solid;border-radius:12px;padding:10px;font-weight:600;font-size:14px;opacity:.3;transition:opacity .3s;color:var(--ink)}
+.nbx small{display:block;font-weight:400;font-size:12px}
+.nbx.hit{opacity:1;animation:pop .4s ease-out}
+.k0{background:#E6EBFF;border-color:#3D5AFE}.k1{background:#E1F5EE;border-color:#0E8F83}.k2{background:#F1E4F8;border-color:#6A1B9A}.k3{background:#FFF0D6;border-color:#E08600}
+.big1{grid-column:1/-1;background:#E6F6EC;border-color:#0B7A43}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid;font-weight:400}
+.sys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.sx{border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;color:var(--ink);text-align:center;transition:all .3s}
+.sx b{display:block;font-size:22px;font-family:'Space Grotesk',Arial,sans-serif}
+.sx.here{border-color:var(--orange);background:#FFF4DF}
+.sx.live{border-color:var(--green);background:#E6F6EC}
+.sx.bad{border-color:var(--red);background:#FDECEA}
+.lane{margin:12px 0}
+.lane .lb{font-weight:600;font-size:15px;margin-bottom:4px}
+.track{height:24px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:10px 0}
+.cd{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px}
+.cd h3{font-size:20px;margin-bottom:6px}
+.cd p{color:var(--body);font-size:16px}
+.cd.in{background:var(--ink);border-color:#2B3D70}.cd.in h3{color:#fff}.cd.in p{color:var(--sky)}
+.tag{display:inline-block;background:var(--orange);color:var(--ink);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.tag.w{background:#FFD6D2}
+.date{font-size:14px;color:#9FB0E8}
+.cd.in a{color:var(--orange);font-weight:600}
+.take{margin-top:20px;background:var(--ink);color:#fff;border-radius:20px;padding:22px 26px;font-size:19px}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.path{border:2px solid var(--line);border-radius:18px;padding:18px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:all .25s}
+.path h3{font-size:20px;margin-bottom:6px}
+.path.sel{border-color:var(--blue);background:#E9EDFF;transform:translateY(-4px)}
+.path.rec{border-color:var(--green);background:#E6F6EC}
+.gauge{height:10px;border-radius:999px;background:var(--line);margin:10px 0 4px;overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--orange)}
+.lad{display:flex;flex-direction:column;gap:8px}
+.lad .row{display:grid;grid-template-columns:90px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:#fff;color:var(--ink);border:2px solid var(--line);cursor:pointer;text-align:left;font:inherit;width:100%}
+.lad .row.sel{border-color:var(--orange);background:#FFF4DF}
+.pay{display:flex;align-items:baseline;gap:10px;margin:16px 0 8px}
+details{background:var(--card);border:2px solid var(--line);border-radius:16px;margin-bottom:12px;padding:6px 20px}
+summary{cursor:pointer;font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:20px;padding:12px 0}
+details ul{padding:0 0 14px 20px;color:var(--body)}
+.q{margin-bottom:20px}
+.q h3{font-size:20px;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;margin-bottom:8px;font:inherit;font-size:17px;cursor:pointer}
+.opt.right{border-color:var(--green);background:#E6F6EC}
+.opt.wrong{border-color:var(--red);background:#FDECEA}
+.fb{font-size:15px;color:var(--body);margin-top:4px}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}
+.stg button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;opacity:.55;transition:all .3s}
+.stg button b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:20px}
+.stg button.on{opacity:1;border-color:var(--orange);background:#FFF4DF;transform:translateY(-4px)}
+.stg button.done{opacity:1;border-color:var(--green);background:#E6F6EC}
+.count{font-family:'Space Grotesk',Arial,sans-serif;font-size:44px;font-weight:700;color:var(--red)}
+.pnav{display:flex;justify-content:space-between;gap:10px;padding:28px 24px;flex-wrap:wrap}
+footer{background:var(--ink);color:var(--sky);padding:40px 0;font-size:15px}
+footer b{color:#fff}
+@media(max-width:900px){.lab,.paths,.stg{grid-template-columns:1fr}.lad .row{grid-template-columns:70px 1fr}.lad .row span:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#home">SAP <span>FICO</span></a>
+<nav class="links" aria-label="Agenda"><a href="#p1" data-n="p1">1 Understand SAP</a><a href="#p2" data-n="p2">2 FICO in action</a><a href="#p3" data-n="p3">3 Why now</a><a href="#p4" data-n="p4">4 Careers &amp; course</a><a href="#p5" data-n="p5">5 Jobs &amp; salary</a><a href="#p6" data-n="p6">6 Recap &amp; Q&amp;A</a></nav>
+</div></header>
+
+<main>
+<section class="hero pg show" data-pg="home"><div class="wrap" style="text-align:center">
+<svg class="pic" style="max-width:min(1000px,calc((100vh - 140px)*1.54));margin:0 auto" viewBox="0 0 800 520" role="img" aria-label="SAP FICO: Finance and Controlling circles above a bar chart and a HANA tag">
+<rect x="10" y="10" width="780" height="500" rx="32" fill="#18284F" stroke="#2B3D70" stroke-width="4"/>
+<circle cx="305" cy="170" r="130" fill="#0E8F83" fill-opacity=".92"/><circle cx="495" cy="170" r="130" fill="#FF9F1C" fill-opacity=".88"/>
+<text x="245" y="175" font-size="64" font-weight="700" fill="#0E1A3A" font-family="Space Grotesk,Arial" text-anchor="middle">FI</text>
+<text x="555" y="175" font-size="64" font-weight="700" fill="#0E1A3A" font-family="Space Grotesk,Arial" text-anchor="middle">CO</text>
+<text x="245" y="215" font-size="24" fill="#0E1A3A" text-anchor="middle">Finance</text><text x="555" y="215" font-size="24" fill="#0E1A3A" text-anchor="middle">Controlling</text>
+<text x="400" y="358" font-size="48" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk,Arial" text-anchor="middle">SAP FICO</text>
+<rect x="110" y="420" width="90" height="70" rx="8" fill="#6C84FF"/><rect x="230" y="410" width="90" height="80" rx="8" fill="#6C84FF"/><rect x="350" y="395" width="90" height="95" rx="8" fill="#6C84FF"/><rect x="470" y="380" width="90" height="110" rx="8" fill="#FF9F1C"/>
+<rect x="600" y="430" width="140" height="48" rx="24" fill="#B58CF0"/><text x="670" y="462" font-size="22" font-weight="700" fill="#0E1A3A" text-anchor="middle">S/4HANA</text>
+</svg>
+</div></section>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="pg" data-pg="p1"><div class="wrap pagehead"><p class="eyebrow">AGENDA 1</p><h1>Understand SAP</h1></div></div>
+
+<div class="pg" data-pg="p1" data-pgroup><div class="wrap">
+<article class="tp" hidden data-t="1" data-title="What is ERP?" data-sum="ERP plans Men, Machine, Materials and Money in one system.">
+<h2>What is ERP?</h2><p class="src">ERP = Enterprise Resource Planning</p>
+<svg class="pic" viewBox="0 0 1000 420" role="img" aria-label="ERP hub connected to Men, Machine, Materials and Money">
+<rect width="1000" height="420" rx="24" fill="#EEF0FA"/>
+<g stroke="#0E1A3A" stroke-width="4"><line x1="340" y1="105" x2="430" y2="170"/><line x1="340" y1="315" x2="430" y2="250"/><line x1="660" y1="105" x2="570" y2="170"/><line x1="660" y1="315" x2="570" y2="250"/></g>
+<circle cx="500" cy="210" r="95" fill="#0E1A3A"/><text x="500" y="205" font-size="44" font-weight="700" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">ERP</text><text x="500" y="238" font-size="17" fill="#C5CCE8" text-anchor="middle">one database</text>
+<rect x="60" y="55" width="280" height="100" rx="18" fill="#3D5AFE"/><text x="200" y="100" font-size="30" font-weight="700" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">Men</text><text x="200" y="130" font-size="18" fill="#fff" text-anchor="middle">Employees</text>
+<rect x="60" y="265" width="280" height="100" rx="18" fill="#6A1B9A"/><text x="200" y="310" font-size="30" font-weight="700" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">Machine</text><text x="200" y="340" font-size="18" fill="#fff" text-anchor="middle">Equipment</text>
+<rect x="660" y="55" width="280" height="100" rx="18" fill="#0E8F83"/><text x="800" y="100" font-size="30" font-weight="700" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">Materials</text><text x="800" y="130" font-size="18" fill="#fff" text-anchor="middle">Stock and supplies</text>
+<rect x="660" y="265" width="280" height="100" rx="18" fill="#FF9F1C"/><text x="800" y="310" font-size="30" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">Money</text><text x="800" y="340" font-size="18" fill="#0E1A3A" text-anchor="middle">Accounts and cash</text>
+</svg>
+<span class="exh">EXAMPLE</span>
+<div class="panel"><p class="lead">One sale updates everything automatically.</p>
+<div class="flow"><div class="st on"><b>1. One sale</b>Customer buys a laptop</div><div class="st on"><b>2. Stock</b>Inventory reduced</div><div class="st on"><b>3. Billing</b>Invoice raised</div><div class="st on"><b>4. Accounts</b>Revenue and tax posted</div></div>
+<p class="analogy">Veetu budget maari: oru kanakku pustagam, ellarum adhaiye paarkiraanga.</p>
+<p class="note">Finance (FICO) is the heart of every SAP implementation.</p></div>
+</article>
+
+<article class="tp" hidden data-t="2" data-title="ERP: The Engine of the Factory" data-sum="Six departments share one database: SD, MM, PP, QM, FI/CO, HCM.">
+<h2>ERP: The Engine of the Factory</h2><p class="src">One shared database for every department</p>
+<svg class="pic" viewBox="0 0 1000 480" role="img" aria-label="Six SAP modules around one shared database">
+<rect width="1000" height="480" rx="24" fill="#EEF0FA"/>
+<g font-family="Space Grotesk,Arial" text-anchor="middle">
+<rect x="30" y="30" width="300" height="130" rx="18" fill="#3D5AFE"/><text x="180" y="78" font-size="28" font-weight="700" fill="#fff">Sales · SD</text><text x="180" y="112" font-size="17" fill="#fff" font-family="Inter,Arial">Customer orders, price, billing</text>
+<rect x="350" y="30" width="300" height="130" rx="18" fill="#0E8F83"/><text x="500" y="78" font-size="28" font-weight="700" fill="#fff">Purchase · MM</text><text x="500" y="112" font-size="17" fill="#fff" font-family="Inter,Arial">Raw material, godown stock</text>
+<rect x="670" y="30" width="300" height="130" rx="18" fill="#6A1B9A"/><text x="820" y="78" font-size="28" font-weight="700" fill="#fff">Production · PP</text><text x="820" y="112" font-size="17" fill="#fff" font-family="Inter,Arial">Bill of materials, shifts</text>
+<rect x="30" y="190" width="940" height="100" rx="18" fill="#0E1A3A"/><text x="500" y="238" font-size="32" font-weight="700" fill="#fff">ERP · one shared database</text><text x="500" y="268" font-size="17" fill="#C5CCE8" font-family="Inter,Arial">Every department reads and writes the same data</text>
+<rect x="30" y="320" width="300" height="130" rx="18" fill="#E08600"/><text x="180" y="368" font-size="28" font-weight="700" fill="#0E1A3A">Quality · QM</text><text x="180" y="402" font-size="17" fill="#0E1A3A" font-family="Inter,Arial">Inspect, reject, rework</text>
+<rect x="350" y="320" width="300" height="130" rx="18" fill="#FF9F1C"/><text x="500" y="368" font-size="28" font-weight="700" fill="#0E1A3A">Finance · FI / CO</text><text x="500" y="402" font-size="17" fill="#0E1A3A" font-family="Inter,Arial">Ledger, product cost, profit</text>
+<rect x="670" y="320" width="300" height="130" rx="18" fill="#B3261E"/><text x="820" y="368" font-size="28" font-weight="700" fill="#fff">HR · HCM</text><text x="820" y="402" font-size="17" fill="#fff" font-family="Inter,Arial">Attendance, payroll, hiring</text>
+</g></svg>
+<span class="exh">EXAMPLE</span>
+<div class="panel"><p class="lead">Bike factory: sales books the order, stores check wheels, purchase orders the shortage, production builds, quality inspects, finance records.</p><p class="analogy">Factory-la ellarum ore whiteboard-ai paarkira maari.</p></div>
+</article>
+
+<article class="tp" hidden data-t="3" data-title="Factory Visit: One Order, Start to Finish" data-sum="Click Next and watch one order travel through 7 steps.">
+<h2>Factory Visit: One Order, Start to Finish</h2><p class="src">ERP: one shared database, updated at every step</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="lab">
+<div class="panel">
+<ol class="steps"><li>Press Next to move the order along.</li><li>Watch the ERP bar: every step updates it.</li><li>Press Auto-run for the whole journey.</li></ol>
+<p class="analogy">Marriage hall maari: ellarum oru booking-ai paarkiraanga.</p>
+<p class="out" id="erp-out">Press Next to start.</p>
+</div>
+<div>
+<div class="erpbar" id="erp-bar">ERP: one shared database<small id="erp-sm">Waiting for the first order</small></div>
+<div class="flow" id="erp-flow"></div>
+<div class="ctrl"><button class="btn sm" id="erp-next" type="button">Next</button><button class="btn sm alt" id="erp-auto" type="button">Auto-run</button><button class="btn sm lt" id="erp-reset" type="button">Reset</button></div>
+</div></div>
+</article>
+
+<article class="tp" hidden data-t="4" data-title="ERP in Real Life: Marriage Hall" data-sum="Toggle without ERP and with ERP.">
+<h2>ERP in Real Life: Marriage Hall</h2><p class="src">Enter once, everyone sees it</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="seg" id="mh-m" role="group" aria-label="Mode"><button type="button" data-m="n" aria-pressed="true">Without ERP</button><button type="button" data-m="y" aria-pressed="false">With ERP</button></div>
+<svg class="pic" id="mh-pic" viewBox="0 0 1000 380" role="img" aria-label="Marriage hall departments">
+<rect width="1000" height="380" rx="24" fill="#EEF0FA"/>
+<g id="mh-g"></g></svg>
+<p class="out" id="mh-t"></p>
+</article>
+
+<article class="tp" hidden data-t="5" data-title="What is SAP and Why SAP?" data-sum="Germany 1972, five ex-IBM employees, and why companies choose it.">
+<h2>What is SAP and Why SAP?</h2><p class="src">Systems, Applications and Products in Data Processing</p>
+<svg class="pic" viewBox="0 0 1000 300" role="img" aria-label="SAP founded in Germany in 1972 by five former IBM employees">
+<rect width="1000" height="300" rx="24" fill="#0E1A3A"/>
+<text x="500" y="90" font-size="80" font-weight="700" fill="#FF9F1C" text-anchor="middle" font-family="Space Grotesk,Arial">1972</text>
+<text x="500" y="140" font-size="30" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">Germany · started by 5 former IBM employees</text>
+<g font-size="20" font-weight="600" fill="#0E1A3A" text-anchor="middle"><rect x="60" y="180" width="200" height="60" rx="30" fill="#6C84FF"/><text x="160" y="217">Customizable</text><rect x="290" y="180" width="200" height="60" rx="30" fill="#0E8F83"/><text x="390" y="217">Scalable</text><rect x="520" y="180" width="200" height="60" rx="30" fill="#FF9F1C"/><text x="620" y="217">Portable</text><rect x="750" y="180" width="200" height="60" rx="30" fill="#B58CF0"/><text x="850" y="217">Integrated</text></g></svg>
+<span class="exh">EXAMPLE</span>
+<div class="cards"><div class="cd"><h3>All data in one place</h3><p>Booking, stock and money together.</p></div><div class="cd"><h3>Fewer mistakes</h3><p>No retyping the same details.</p></div><div class="cd"><h3>Faster reports</h3><p>Today's balance, any time.</p></div><div class="cd"><h3>Saves time</h3><p>Less manual month-end work.</p></div></div>
+<p class="note">"SAP" means both the company and its product. Main product: ERP. Latest version: SAP S/4HANA.</p>
+</article>
+
+<article class="tp" hidden data-t="6" data-title="Who Runs on SAP?" data-sum="India and global companies that use SAP.">
+<h2>Who Runs on SAP?</h2><p class="src">Examples from public company and SAP announcements</p>
+<div class="cards">
+<div class="cd" style="background:#E6EBFF"><h3>TVS Motor · Chennai</h3><p>Moved to S/4HANA (2021).</p></div>
+<div class="cd" style="background:#E1F5EE"><h3>Ashok Leyland · Chennai</h3><p>RISE with SAP plus Business AI.</p></div>
+<div class="cd" style="background:#F1E4F8"><h3>Mahindra</h3><p>28,000+ users on cloud.</p></div>
+<div class="cd" style="background:#FFF0D6"><h3>Tata Projects</h3><p>RISE with SAP.</p></div>
+<div class="cd" style="background:#E6F6EC"><h3>ITC</h3><p>S/4HANA plus Business AI.</p></div>
+</div>
+<span class="exh">GLOBAL</span>
+<div class="cards"><div class="cd in"><h3>Coca-Cola</h3></div><div class="cd in"><h3>Nestlé</h3></div><div class="cd in"><h3>Walmart</h3></div><div class="cd in"><h3>BMW</h3></div><div class="cd in"><h3>IKEA</h3></div></div>
+<p class="note">Partial list for illustration. Tamil Nadu has many more SAP users.</p>
+</article>
+
+<article class="tp" hidden data-t="7" data-title="Top 5 ERP Vendors by Revenue" data-sum="Oracle, SAP, Intuit, CSI, Microsoft: 2025 ERP application revenue.">
+<h2>Top 5 ERP Vendors by Revenue</h2><p class="src">ERP application revenue, 2025 (Apps Run The World estimates)</p>
+<svg class="pic" viewBox="0 0 1000 470" role="img" aria-label="Bar chart of ERP revenue: Oracle 9.7, SAP 9.6, Intuit 6.5, CSI 5.8, Microsoft 3.2 billion dollars"><rect width="1000" height="470" rx="24" fill="#EEF0FA"/><g font-family="Space Grotesk,Arial" font-weight="700" font-size="28"><text x="40" y="78" fill="#0E1A3A">Oracle</text><rect x="230" y="40" width="560" height="56" rx="10" fill="#B3261E"/><text x="804" y="78" fill="#0E1A3A" font-size="26">$9.7B · 6.7%</text><text x="40" y="160" fill="#0E1A3A">SAP</text><rect x="230" y="122" width="554" height="56" rx="10" fill="#3D5AFE"/><text x="798" y="160" fill="#0E1A3A" font-size="26">$9.6B · 6.6%</text><text x="40" y="242" fill="#0E1A3A">Intuit</text><rect x="230" y="204" width="375" height="56" rx="10" fill="#0E8F83"/><text x="619" y="242" fill="#0E1A3A" font-size="26">$6.5B · 4.5%</text><text x="40" y="324" fill="#0E1A3A">CSI Software</text><rect x="230" y="286" width="335" height="56" rx="10" fill="#6A1B9A"/><text x="579" y="324" fill="#0E1A3A" font-size="26">$5.8B · 4.0%</text><text x="40" y="406" fill="#0E1A3A">Microsoft</text><rect x="230" y="368" width="185" height="56" rx="10" fill="#E08600"/><text x="429" y="406" fill="#0E1A3A" font-size="26">$3.2B · 2.2%</text></g></svg>
+<span class="exh">EXAMPLE</span>
+<div class="panel"><p class="lead">SAP is #2, about $0.1B behind Oracle.</p><p class="muted">Different analysts count differently. On core-ERP scope, some rank SAP #1 with about 22% share. Always say which source you use.</p></div>
+</article>
+
+<article class="tp" hidden data-t="8" data-title="The SAP Journey: R/3 to Cloud" data-sum="R/3, ECC, Simple Finance, S/4HANA, Cloud + AI.">
+<h2>The SAP Journey: R/3 to Cloud</h2><p class="src">Before HANA: separate records. HANA era: one source of truth.</p>
+<svg class="pic" viewBox="0 0 1000 380" role="img" aria-label="Timeline: R/3 1992, ECC 2004, Simple Finance 2014, S/4HANA 2015, Cloud and AI today">
+<rect width="1000" height="380" rx="24" fill="#EEF0FA"/>
+<line x1="90" y1="190" x2="910" y2="190" stroke="#0E1A3A" stroke-width="6"/>
+<g font-family="Space Grotesk,Arial" text-anchor="middle">
+<circle cx="110" cy="190" r="26" fill="#6C84FF"/><text x="110" y="120" font-size="26" font-weight="700" fill="#0E1A3A">1992</text><text x="110" y="250" font-size="24" font-weight="700" fill="#0E1A3A">SAP R/3</text><text x="110" y="280" font-size="15" fill="#4A5578" font-family="Inter,Arial">Client-server ERP</text>
+<circle cx="300" cy="190" r="26" fill="#0E8F83"/><text x="300" y="120" font-size="26" font-weight="700" fill="#0E1A3A">2004</text><text x="300" y="250" font-size="24" font-weight="700" fill="#0E1A3A">SAP ECC</text><text x="300" y="280" font-size="15" fill="#4A5578" font-family="Inter,Arial">Many tables</text>
+<circle cx="500" cy="190" r="26" fill="#6A1B9A"/><text x="500" y="120" font-size="26" font-weight="700" fill="#0E1A3A">2014</text><text x="500" y="250" font-size="24" font-weight="700" fill="#0E1A3A">Simple Finance</text><text x="500" y="280" font-size="15" fill="#4A5578" font-family="Inter,Arial">Finance on HANA</text>
+<circle cx="700" cy="190" r="26" fill="#FF9F1C"/><text x="700" y="120" font-size="26" font-weight="700" fill="#0E1A3A">2015</text><text x="700" y="250" font-size="24" font-weight="700" fill="#0E1A3A">S/4HANA</text><text x="700" y="280" font-size="15" fill="#4A5578" font-family="Inter,Arial">Universal Journal, Fiori</text>
+<circle cx="890" cy="190" r="26" fill="#B3261E"/><text x="890" y="120" font-size="26" font-weight="700" fill="#0E1A3A">Today</text><text x="890" y="250" font-size="24" font-weight="700" fill="#0E1A3A">Cloud + AI</text><text x="890" y="280" font-size="15" fill="#4A5578" font-family="Inter,Arial">Joule, AI agents</text>
+</g></svg>
+<span class="exh">EXAMPLE</span>
+<div class="panel"><p class="analogy">Paper register → Excel → one common cloud notebook. Adhey maari SAP-um valarndhudhu.</p></div>
+</article>
+
+<article class="tp" hidden data-t="9" data-title="SAP ECC vs SAP S/4HANA" data-sum="Post one invoice in both and see 4 copies vs 1 record.">
+<h2>SAP ECC vs SAP S/4HANA</h2><p class="src">ECC = many notebooks. S/4HANA = one common notebook.</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="lab">
+<div class="panel">
+<ol class="steps"><li>Choose ECC or S/4HANA.</li><li>Press Post invoice.</li><li>Read the month-end message.</li></ol>
+<p class="analogy">ECC = pala notebooks, month-end-la match pannanum. S/4HANA = oru common notebook, peru ACDOCA.</p>
+</div>
+<div>
+<div class="seg" id="s4-m" role="group" aria-label="System"><button type="button" data-m="e" aria-pressed="true">ECC</button><button type="button" data-m="s" aria-pressed="false">S/4HANA</button></div>
+<div class="nb" id="s4-t"></div>
+<p class="out" id="s4-st" style="min-height:52px">…</p>
+<div class="ctrl"><button class="btn sm" id="s4-post" type="button">Post invoice</button></div>
+</div></div>
+<table class="t" style="margin-top:22px"><tr><th></th><th>SAP ECC</th><th>SAP S/4HANA</th></tr>
+<tr><td class="k">Database</td><td>Several databases</td><td>SAP HANA only</td></tr>
+<tr><td class="k">Finance data</td><td>Many tables (BKPF, COEP…)</td><td>ACDOCA, the Universal Journal</td></tr>
+<tr><td class="k">FI–CO matching</td><td>Reconcile at month-end</td><td>Same record, no reconciliation</td></tr>
+<tr><td class="k">Screens</td><td>SAP GUI</td><td>Fiori (GUI still available)</td></tr>
+<tr><td class="k">Customer / vendor</td><td>Separate masters</td><td>Business Partner</td></tr>
+<tr><td class="k">Reports</td><td>Often after batch runs</td><td>Real-time on line items</td></tr>
+<tr><td class="k">Support</td><td>Mainstream ends 31 Dec 2027</td><td>Maintenance commitment to 2040</td></tr></table>
+<p class="note">In S/4HANA some older tables still exist as compatibility views, so old reports keep working.</p>
+</article>
+
+<article class="tp" hidden data-t="10" data-title="SAP HANA: Why Is It Fast?" data-sum="Race: godown (disk) vs shop counter (memory).">
+<h2>SAP HANA: Why Is It Fast?</h2><p class="src">HANA = High-performance ANalytic Appliance</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="lab">
+<div class="panel">
+<ol class="steps"><li>Press Ask for a report.</li><li>Watch which comes back first.</li></ol>
+<p class="analogy">Godown: pinnaadi poi saak edukkanum. Counter: kaiyil udane.</p>
+<p class="note">Illustrative race, not real timings. HANA is in-memory and column-based; S/4HANA runs only on it.</p>
+</div>
+<div>
+<div class="lane"><div class="lb">Older database: disk (godown)</div><div class="track"><i id="hd" style="background:#FF9F1C"></i></div></div>
+<div class="lane"><div class="lb">HANA: memory (counter)</div><div class="track"><i id="hr" style="background:#3D5AFE"></i></div></div>
+<p class="out" id="h-st">Ready.</p>
+<div class="ctrl"><button class="btn sm" id="h-go" type="button">Ask for a report</button></div>
+</div></div>
+</article>
+
+<article class="tp" hidden data-t="11" data-title="SAP System Landscape: DEV → QAS → PRD" data-sum="Move a change forward, then try the risky shortcut.">
+<h2>SAP System Landscape: DEV → QAS → PRD</h2><p class="src">Like a wedding invitation: draft, proofread, print</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="lab">
+<div class="panel">
+<ol class="steps"><li>Press Move change to transport it.</li><li>Then press Change directly in PRD.</li></ol>
+<p class="analogy">Invitation-ai first draft-laye print pannaadheenga. Golden rule: Production-la direct-a maathakoodadhu.</p>
+</div>
+<div>
+<div class="sys"><div class="sx" id="sy0"><b>DEV</b>Development</div><div class="sx" id="sy1"><b>QAS</b>Quality</div><div class="sx" id="sy2"><b>PRD</b>Production</div></div>
+<p class="out" id="sy-st" style="min-height:56px">New GST rate: configure it in DEV first.</p>
+<div class="ctrl"><button class="btn sm" id="sy-next" type="button">Move change</button><button class="btn sm alt" id="sy-bad" type="button">Change directly in PRD</button><button class="btn sm lt" id="sy-reset" type="button">Reset</button></div>
+</div></div>
+</article>
+
+<article class="tp" hidden data-t="12" data-title="Navigation: SAP GUI vs SAP Fiori" data-sum="Same task, two screens: type a T-code or tap a tile.">
+<h2>Navigation: SAP GUI vs SAP Fiori</h2><p class="src">Same task, two ways: post a vendor invoice</p>
+<svg class="pic" viewBox="0 0 1000 440" role="img" aria-label="SAP GUI dense screen with T-code FB60 versus Fiori tiles">
+<rect width="1000" height="440" rx="24" fill="#EEF0FA"/>
+<rect x="30" y="30" width="450" height="380" rx="14" fill="#fff" stroke="#8A93B2" stroke-width="3"/><rect x="30" y="30" width="450" height="44" rx="14" fill="#5B6785"/><text x="50" y="59" font-size="20" font-weight="700" fill="#fff" font-family="Space Grotesk,Arial">SAP GUI · T-code FB60</text>
+<g fill="#DDE1F2" stroke="#8A93B2"><rect x="50" y="95" width="410" height="26"/><rect x="50" y="131" width="190" height="26"/><rect x="260" y="131" width="200" height="26"/><rect x="50" y="167" width="190" height="26"/><rect x="260" y="167" width="200" height="26"/><rect x="50" y="203" width="410" height="26"/><rect x="50" y="239" width="130" height="26"/><rect x="195" y="239" width="130" height="26"/><rect x="340" y="239" width="120" height="26"/><rect x="50" y="275" width="410" height="26"/><rect x="50" y="311" width="190" height="26"/><rect x="260" y="311" width="200" height="26"/></g>
+<text x="255" y="375" font-size="18" fill="#4A5578" text-anchor="middle">Type the T-code, fill many fields</text>
+<rect x="520" y="30" width="450" height="380" rx="26" fill="#fff" stroke="#3D5AFE" stroke-width="3"/><rect x="520" y="30" width="450" height="44" rx="26" fill="#3D5AFE"/><text x="545" y="59" font-size="20" font-weight="700" fill="#fff" font-family="Space Grotesk,Arial">SAP Fiori · Home</text>
+<rect x="545" y="95" width="195" height="115" rx="18" fill="#E6EBFF"/><text x="642" y="145" font-size="19" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">Manage</text><text x="642" y="170" font-size="19" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">Journal Entries</text>
+<rect x="755" y="95" width="195" height="115" rx="18" fill="#E1F5EE"/><text x="852" y="145" font-size="19" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">Create</text><text x="852" y="170" font-size="19" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">Supplier Invoice</text>
+<rect x="545" y="225" width="195" height="115" rx="18" fill="#FFF0D6"/><text x="642" y="283" font-size="19" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">Trial Balance</text>
+<rect x="755" y="225" width="195" height="115" rx="18" fill="#F1E4F8"/><text x="852" y="283" font-size="19" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">Cash Position</text>
+<text x="745" y="375" font-size="18" fill="#4A5578" text-anchor="middle">Tap the tile, fill a simple form</text></svg>
+<span class="exh">EXAMPLE</span>
+<div class="panel"><p class="lead">In S/4HANA you will meet both. Fiori is the direction; GUI is still widely used.</p><p class="note">Tile names are illustrative; exact names depend on the release and your role.</p></div>
+</article>
+</div></div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="pg" data-pg="p2"><div class="wrap pagehead"><p class="eyebrow">AGENDA 2</p><h1>SAP FICO in action</h1></div></div>
+<div class="pg" data-pg="p2" data-pgroup><div class="wrap">
+<article class="tp" hidden data-t="1" data-title="What is SAP FICO?" data-sum="FI records what happened. CO shows where and why.">
+<h2>What is SAP FICO?</h2><p class="src">FI = Financial Accounting · CO = Controlling</p>
+<svg class="pic" viewBox="0 0 1000 460" role="img" aria-label="FI for outsiders and CO for insiders, flowing from business transaction to management decision">
+<rect width="1000" height="460" rx="24" fill="#EEF0FA"/>
+<rect x="40" y="30" width="440" height="280" rx="22" fill="#0E8F83"/><text x="260" y="85" font-size="30" font-weight="700" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">FI · Financial Accounting</text>
+<g fill="#fff" font-size="20" text-anchor="middle"><text x="260" y="125" font-weight="700">What happened to the money?</text><text x="260" y="160">For outsiders: auditors, tax, investors</text><text x="260" y="200">General Ledger</text><text x="260" y="228">Accounts Payable (suppliers)</text><text x="260" y="256">Accounts Receivable (customers)</text><text x="260" y="284">Asset and Bank Accounting</text></g>
+<rect x="520" y="30" width="440" height="280" rx="22" fill="#FF9F1C"/><text x="740" y="85" font-size="30" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">CO · Controlling</text>
+<g fill="#0E1A3A" font-size="20" text-anchor="middle"><text x="740" y="125" font-weight="700">Where and why was it spent?</text><text x="740" y="160">For insiders: managers</text><text x="740" y="200">Cost Centre Accounting</text><text x="740" y="228">Profit Centre Accounting</text><text x="740" y="256">Internal Orders</text><text x="740" y="284">Product Costing, Profitability</text></g>
+<g font-size="17" font-weight="700" text-anchor="middle" fill="#fff"><rect x="40" y="350" width="200" height="70" rx="14" fill="#3D5AFE"/><text x="140" y="391">Business transaction</text><rect x="290" y="350" width="200" height="70" rx="14" fill="#0E8F83"/><text x="390" y="391">FI records it</text><rect x="540" y="350" width="200" height="70" rx="14" fill="#E08600"/><text x="640" y="391">CO analyses it</text><rect x="790" y="350" width="170" height="70" rx="14" fill="#6A1B9A"/><text x="875" y="391">Management</text></g>
+<g stroke="#0E1A3A" stroke-width="4"><line x1="242" y1="385" x2="288" y2="385"/><line x1="492" y1="385" x2="538" y2="385"/><line x1="742" y1="385" x2="788" y2="385"/></g></svg>
+<span class="exh">EXAMPLE</span>
+<div class="panel"><p class="analogy">Veetu kanakku: FI = total expense entry. CO = unavu, school, payanam-ku evvalavu.</p></div>
+</article>
+
+<article class="tp" hidden data-t="2" data-title="Real-Time Example: A Chennai Store Sells One Laptop" data-sum="Change price, GST and cost, then post 4 stages.">
+<h2>A Chennai Store Sells One Laptop</h2><p class="src">Real-time FI example with GST</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="lab">
+<div class="panel">
+<ol class="steps"><li>Set price, GST rate and cost.</li><li>Press Next step to post each stage.</li><li>Check that debits equal credits.</li></ol>
+<div class="ctrl"><label for="je-p">Price</label><input type="range" id="je-p" min="10000" max="200000" step="5000" value="50000"><output id="je-pv"></output></div>
+<div class="ctrl"><label for="je-g">GST rate</label><select id="je-g"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div>
+<div class="ctrl"><label for="je-c">Cost to store</label><input type="range" id="je-c" min="5000" max="200000" step="5000" value="40000"><output id="je-cv"></output></div>
+<p class="analogy">GST arasaangathukku vasool pannadhu. Customer total-a kodukkiraar, aana store-oda sale price mattum dhaan.</p>
+<p class="out" id="je-sum">…</p>
+<p class="note">Simplified example: sale inside Tamil Nadu, so GST splits into CGST and SGST.</p>
+</div>
+<div><div id="je-list"></div><div class="chk" id="je-chk"></div>
+<div class="ctrl"><button class="btn sm" id="je-next" type="button">Next step</button><button class="btn sm lt" id="je-reset" type="button">Reset</button></div></div>
+</div>
+</article>
+
+<article class="tp" hidden data-t="3" data-title="CO in Action: Is the Store Really Profitable?" data-sum="Sliders for laptops sold and marketing spend.">
+<h2>CO in Action: Is the Store Really Profitable?</h2><p class="src">Same store, one month</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="lab">
+<div class="panel">
+<ol class="steps"><li>Change laptops sold this month.</li><li>Change the marketing spend.</li><li>Watch the profit centre result.</li></ol>
+<div class="ctrl"><label for="co-n">Laptops sold</label><input type="range" id="co-n" min="1" max="20" step="1" value="10"><output id="co-nv"></output></div>
+<div class="ctrl"><label for="co-m">Marketing</label><input type="range" id="co-m" min="0" max="60000" step="5000" value="15000"><output id="co-mv"></output></div>
+<p class="note">Illustrative: each laptop sells for ₹50,000 and costs ₹40,000. Salaries ₹40,000 and rent ₹25,000 are fixed.</p>
+</div>
+<div><div id="co-bars"></div><p class="out" id="co-out">…</p><p class="muted" id="co-q"></p></div>
+</div>
+</article>
+</div></div>
+
+<!-- ============ PAGE 3 ============ -->
+<div class="pg" data-pg="p3"><div class="wrap pagehead"><p class="eyebrow">AGENDA 3</p><h1>Why now</h1></div></div>
+<div class="pg" data-pg="p3" data-pgroup><div class="wrap">
+<article class="tp" hidden data-t="1" data-title="Why Learn Now? The ECC Deadline" data-sum="31 Dec 2027: mainstream support for ECC ends.">
+<h2>Why Learn Now? The ECC Deadline</h2><p class="src">31 Dec 2027</p>
+<svg class="pic" viewBox="0 0 1000 340" role="img" aria-label="ECC mainstream ends 31 Dec 2027; extended 2028 to 2030; cloud transition 2031 to 2033">
+<rect width="1000" height="340" rx="24" fill="#EEF0FA"/>
+<rect x="40" y="120" width="300" height="90" rx="14" fill="#B3261E"/><text x="190" y="162" font-size="26" font-weight="700" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">Until 2027</text><text x="190" y="192" font-size="17" fill="#fff" text-anchor="middle">Mainstream support</text>
+<rect x="360" y="120" width="300" height="90" rx="14" fill="#E08600"/><text x="510" y="162" font-size="26" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">2028 – 2030</text><text x="510" y="192" font-size="17" fill="#0E1A3A" text-anchor="middle">Optional extended, extra cost</text>
+<rect x="680" y="120" width="280" height="90" rx="14" fill="#6A1B9A"/><text x="820" y="162" font-size="26" font-weight="700" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">2031 – 2033</text><text x="820" y="192" font-size="17" fill="#fff" text-anchor="middle">Cloud transition, eligible only</text>
+<text x="500" y="70" font-size="30" font-weight="700" fill="#0E1A3A" text-anchor="middle" font-family="Space Grotesk,Arial">SAP ECC support timeline</text>
+<text x="500" y="280" font-size="20" fill="#4A5578" text-anchor="middle">Companies must move to S/4HANA, and need people with finance skills</text></svg>
+<span class="exh">EXAMPLE</span>
+<div class="panel"><p class="muted">Days until 31 Dec 2027</p><p class="count" id="dl">…</p><p class="note">Counted from today's date on your device.</p></div>
+</article>
+
+<article class="tp" hidden data-t="2" data-title="Trending News (as of December 2026)" data-sum="Joule agents, India's role, and unconfirmed job-cut reports.">
+<h2>Trending News (as of December 2026)</h2><p class="src">Check again on the morning you present</p>
+<div class="cards">
+<div class="cd in"><span class="tag">May 2026 · AI</span><h3>50+ Joule Assistants, 200+ AI agents</h3><p>Announced at SAP Sapphire.</p><p><a href="https://news.sap.com" target="_blank" rel="noopener">SAP News Center</a></p></div>
+<div class="cd in"><span class="tag">2 Nov 2026 · India</span><h3>18,000+ SAP employees in India</h3><p>SAP says teams in India helped engineer Joule.</p><p><a href="https://news.sap.com" target="_blank" rel="noopener">SAP News Center</a></p></div>
+<div class="cd in"><span class="tag w">26–27 Nov 2026 · Unconfirmed</span><h3>Reports of 10,000+ job cuts</h3><p>Reuters and Bloomberg report SAP is weighing it. SAP says no decision yet.</p></div>
+</div>
+<div class="take">Lesson: tools change, so keep learning AI along with finance. No job is guaranteed.</div>
+</article>
+
+<article class="tp" hidden data-t="3" data-title="Is SAP FICO Safe in the Age of AI?" data-sum="The safe formula: finance logic + S/4HANA + AI tools + communication.">
+<h2>Is SAP FICO Safe in the Age of AI?</h2><p class="src">Why the skill still matters, and what to watch</p>
+<div class="cards"><div class="cd" style="background:#E6F6EC"><h3>Why it still matters</h3><p>ECC customers still need to migrate. GST, TDS and audits cannot be skipped. AI assistants like Joule support consultants, but someone must design and check the process.</p></div>
+<div class="cd" style="background:#FDECEA"><h3>What to watch</h3><p>AI is changing roles. Fresher hiring is competitive. Migration demand may cool after the deadlines. Knowing only T-codes is not enough.</p></div></div>
+<svg class="pic" viewBox="0 0 1000 200" role="img" aria-label="Safe formula: finance logic plus S/4HANA plus AI tools plus communication">
+<g font-family="Space Grotesk,Arial" font-weight="700" font-size="24" text-anchor="middle"><rect x="10" y="50" width="210" height="100" rx="16" fill="#0E8F83"/><text x="115" y="108" fill="#fff">Finance logic</text><text x="245" y="108" font-size="40" fill="#0E1A3A">+</text><rect x="270" y="50" width="210" height="100" rx="16" fill="#3D5AFE"/><text x="375" y="108" fill="#fff">S/4HANA</text><text x="505" y="108" font-size="40" fill="#0E1A3A">+</text><rect x="530" y="50" width="210" height="100" rx="16" fill="#6A1B9A"/><text x="635" y="108" fill="#fff">AI tools</text><text x="765" y="108" font-size="40" fill="#0E1A3A">+</text><rect x="790" y="50" width="200" height="100" rx="16" fill="#FF9F1C"/><text x="890" y="108" fill="#0E1A3A">Communication</text></g></svg>
+<p class="note">No job is guaranteed. Skills keep you valuable.</p>
+</article>
+
+<article class="tp" hidden data-t="4" data-title="Six Reasons to Choose SAP FICO" data-sum="Demand, finance plus tech, configuration, global work, certification, entry doors.">
+<h2>Six Reasons to Choose SAP FICO</h2><p class="src">Tap each card</p>
+<div class="cards" id="six"></div>
+</article>
+</div></div>
+
+<!-- ============ PAGE 4 ============ -->
+<div class="pg" data-pg="p4"><div class="wrap pagehead"><p class="eyebrow">AGENDA 4</p><h1>Careers and course</h1></div></div>
+<div class="pg" data-pg="p4" data-pgroup><div class="wrap">
+<article class="tp" hidden data-t="1" data-title="Who Can Join?" data-sum="Backgrounds that fit SAP FICO.">
+<h2>Who Can Join?</h2><p class="src">Practical suggestions, not official eligibility rules</p>
+<div class="cards">
+<div class="cd" style="background:#E6EBFF"><h3>B.Com / M.Com</h3><p>Accounting basics are already strong.</p></div>
+<div class="cd" style="background:#E1F5EE"><h3>MBA Finance</h3><p>Connects finance concepts to business process.</p></div>
+<div class="cd" style="background:#F1E4F8"><h3>CA / CMA (incl. Inter)</h3><p>Deep accounting, tax and costing.</p></div>
+<div class="cd" style="background:#FFF0D6"><h3>Accounts professionals</h3><p>Real work in Tally or an ERP.</p></div>
+<div class="cd" style="background:#E6F6EC"><h3>Engineering / IT</h3><p>Good route to techno-functional roles.</p></div>
+<div class="cd" style="background:#FDECEA"><h3>Career switchers</h3><p>Start with accounting basics first.</p></div></div>
+<p class="note">Helpful before you start: debit and credit basics, computer comfort, daily practice.</p>
+</article>
+
+<article class="tp" hidden data-t="2" data-title="Three SAP Career Paths" data-sum="Functional, Techno-functional, Technical: pick the sentence that sounds like you.">
+<h2>Three SAP Career Paths</h2><p class="src">Tap the sentence that sounds most like you</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="paths" role="group" aria-label="Pick a path">
+<button class="path" type="button" data-p="f"><h3>I like business and finance</h3><p class="muted">Accounts and processes interest me.</p></button>
+<button class="path" type="button" data-p="t"><h3>I want both</h3><p class="muted">Process plus a little code.</p></button>
+<button class="path" type="button" data-p="x"><h3>I like programming</h3><p class="muted">Building apps and logic excites me.</p></button>
+</div>
+<div class="panel" style="margin-top:20px" id="pathbox"><p class="muted">Pick a card above.</p></div>
+</article>
+
+<article class="tp" hidden data-t="3" data-title="Which Path Suits You?" data-sum="Side-by-side comparison of the three paths.">
+<h2>Which Path Suits You?</h2><p class="src">Functional vs Techno-functional vs Technical</p>
+<table class="t"><tr><th></th><th>Functional</th><th>Techno-functional</th><th>Technical</th></tr>
+<tr><td class="k">Core work</td><td>Configure and advise</td><td>Configure and debug</td><td>Code and build</td></tr>
+<tr><td class="k">Background</td><td>Commerce, MBA, CA, finance</td><td>Finance or IT plus both skills</td><td>Engineering, IT</td></tr>
+<tr><td class="k">Coding needed</td><td>Little or none</td><td>Basic to medium</td><td>Yes, core skill</td></tr>
+<tr><td class="k">Key skills</td><td>Business process, IMG</td><td>Process plus ABAP basics</td><td>ABAP, Fiori, debugging</td></tr>
+<tr><td class="k">Areas</td><td>FICO, MM, SD, PP, HCM, EWM</td><td>FICO + ABAP, MM + Fiori</td><td>ABAP, UI5, BASIS, BTP, Security</td></tr>
+<tr><td class="k">Best for</td><td>You like business and finance</td><td>You want both</td><td>You like programming</td></tr></table>
+</article>
+
+<article class="tp" hidden data-t="4" data-title="Course Path: Basic to Advanced" data-sum="Four stages over about 12 weeks.">
+<h2>Course Path: Basic to Advanced</h2><p class="src">Week numbers are a suggestion; they follow the institute schedule</p>
+<details open><summary>Basic · Weeks 1-2</summary><ul><li>ERP and S/4HANA</li><li>HANA and system landscape</li><li>Organisation structure in FI</li></ul></details>
+<details><summary>Core · Weeks 3-7</summary><ul><li>General Ledger, Accounts Payable, Accounts Receivable</li><li>Assets, Bank, Tax</li><li>Cost and Profit Centres</li></ul></details>
+<details><summary>Advanced · Weeks 8-10</summary><ul><li>MM and SD integration</li><li>Configuration with IMG</li><li>Month-end and year-end close</li><li>Real-time project</li></ul></details>
+<details><summary>Career ready · Weeks 11-12</summary><ul><li>Resume building</li><li>Mock interviews</li><li>Certification plan</li></ul></details>
+</article>
+
+<article class="tp" hidden data-t="5" data-title="Life of an SAP FICO Consultant" data-sum="Click through four stages: Learner to Next level.">
+<h2>Life of an SAP FICO Consultant</h2><p class="src">Click the stages, or press Play</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="stg" id="life"></div>
+<p class="out" id="life-t"></p>
+<div class="ctrl"><button class="btn sm" id="life-play" type="button">Play</button></div>
+</article>
+
+<article class="tp" hidden data-t="6" data-title="SAP Certification in Finance" data-sum="C_S4CFI and C_TS4FI.">
+<h2>SAP Certification in Finance</h2><p class="src">Check the current exam code on SAP Training before booking</p>
+<div class="cards"><div class="cd" style="background:#E6EBFF"><h3>C_S4CFI</h3><p>S/4HANA Cloud Public Edition, Financial Accounting.</p></div><div class="cd" style="background:#E1F5EE"><h3>C_TS4FI</h3><p>S/4HANA Cloud Private Edition, Financial Accounting.</p></div></div>
+<div class="panel"><b>Good to know</b><ul class="steps" style="margin-top:8px"><li>Hands-on, system-based assessment.</li><li>Free SAP Learning journeys help you prepare; the exam is booked separately.</li><li>SAP asks for a periodic assessment to stay certified.</li><li><a href="https://training.sap.com" target="_blank" rel="noopener">training.sap.com</a></li></ul></div>
+<p class="note">Certification helps your profile; it does not guarantee a job or a pay rise.</p>
+</article>
+
+<article class="tp" hidden data-t="7" data-title="How Your Career Grows" data-sum="Associate to Architect staircase.">
+<h2>How Your Career Grows</h2><p class="src">Typical experience bands</p>
+<svg class="pic" viewBox="0 0 1000 420" role="img" aria-label="Staircase: Associate, Consultant, Senior Consultant, Lead or Manager, Architect">
+<rect width="1000" height="420" rx="24" fill="#EEF0FA"/>
+<g font-family="Space Grotesk,Arial" font-weight="700" text-anchor="middle">
+<rect x="30" y="300" width="180" height="90" rx="10" fill="#6C84FF"/><text x="120" y="340" font-size="21" fill="#0E1A3A">Associate</text><text x="120" y="370" font-size="16" fill="#0E1A3A" font-family="Inter,Arial">0-1 yr</text>
+<rect x="215" y="240" width="180" height="150" rx="10" fill="#0E8F83"/><text x="305" y="300" font-size="21" fill="#fff">Consultant</text><text x="305" y="330" font-size="16" fill="#fff" font-family="Inter,Arial">2-4 yrs</text>
+<rect x="400" y="180" width="180" height="210" rx="10" fill="#6A1B9A"/><text x="490" y="260" font-size="21" fill="#fff">Senior</text><text x="490" y="290" font-size="16" fill="#fff" font-family="Inter,Arial">5-8 yrs</text>
+<rect x="585" y="120" width="190" height="270" rx="10" fill="#FF9F1C"/><text x="680" y="220" font-size="21" fill="#0E1A3A">Lead / Manager</text><text x="680" y="250" font-size="16" fill="#0E1A3A" font-family="Inter,Arial">8-12 yrs</text>
+<rect x="780" y="60" width="190" height="330" rx="10" fill="#B3261E"/><text x="875" y="190" font-size="21" fill="#fff">Architect</text><text x="875" y="220" font-size="16" fill="#fff" font-family="Inter,Arial">12+ yrs</text></g></svg>
+<p class="note">See the Jobs and salary page for indicative pay at each stage.</p>
+</article>
+</div></div>
+
+<!-- ============ PAGE 5 ============ -->
+<div class="pg" data-pg="p5"><div class="wrap pagehead"><p class="eyebrow">AGENDA 5</p><h1>Jobs and salary</h1></div></div>
+<div class="pg" data-pg="p5" data-pgroup><div class="wrap">
+<article class="tp" hidden data-t="1" data-title="SAP FICO Salary in India (Indicative)" data-sum="Tap an experience stage to see the reported range.">
+<h2>SAP FICO Salary in India (Indicative)</h2><p class="src">Ranges from salary sites and training providers</p>
+<span class="exh">EXAMPLE · TRY IT</span>
+<div class="lab"><div class="panel"><div class="lad" id="lad"></div></div>
+<div class="panel"><p class="muted" id="lad-role">Pick a stage.</p>
+<div class="pay"><span class="big" id="lad-lpa">…</span><span class="muted">LPA (lakh per annum)</span></div>
+<div class="gauge"><i id="lad-g" style="width:0"></i></div><p class="muted" id="lad-do"></p>
+<p class="note">Most sources say ₹3.5 to 6 LPA for freshers. ₹6 to 10 is reported for CA freshers. Pay depends on city, employer, skills and interviews.</p></div></div>
+</article>
+
+<article class="tp" hidden data-t="2" data-title="Who Hires, and Indicative Pay" data-sum="Consultancies and indicative LPA ranges.">
+<h2>Who Hires, and Indicative Pay</h2><p class="src">Reported estimates, check AmbitionBox and Glassdoor yourself</p>
+<table class="t"><tr><th>Employer</th><th>Experience</th><th>LPA</th></tr>
+<tr><td class="k">TCS</td><td>All levels</td><td>₹3 to 12</td></tr><tr><td class="k">Accenture</td><td>3-10 years</td><td>₹4.5 to 11</td></tr><tr><td class="k">Infosys</td><td>3-10 years</td><td>₹4 to 12</td></tr><tr><td class="k">Cognizant</td><td>3-8 years</td><td>₹4 to 10.2</td></tr><tr><td class="k">L&amp;T</td><td>3-11 years</td><td>₹5.4 to 14.3</td></tr><tr><td class="k">EY</td><td>3-11 years</td><td>₹6 to 12</td></tr></table>
+<p class="note">Also hiring: Deloitte, PwC, KPMG, Capgemini, IBM, Wipro, HCLTech, Tech Mahindra, SAP Labs India, Bosch, NKT, Luxoft, Sutherland.</p>
+</article>
+
+<article class="tp" hidden data-t="3" data-title="Where Are the Openings?" data-sum="Chennai postings seen in 2026 and other cities.">
+<h2>Where Are the Openings?</h2><p class="src">Search "SAP FICO Chennai" on LinkedIn and Naukri</p>
+<div class="cards"><div class="cd" style="background:#E6EBFF"><h3>Chennai: postings seen in 2026</h3><p>Deloitte · Capgemini · HCLTech · NKT · Luxoft · Sutherland · PwC. Most ask for experience.</p></div>
+<div class="cd" style="background:#FFF0D6"><h3>Other cities</h3><p>Bengaluru about ₹7 to 20 LPA · Hyderabad about ₹6 to 18 LPA · Pune, Gurugram, Mumbai also hire · Coimbatore, Madurai, Trichy: openings not verified.</p></div></div>
+<p class="note">Fresher routes: training partner placement, support or trainee role, internship, or a finance job using SAP.</p>
+</article>
+
+<article class="tp" hidden data-t="4" data-title="Experienced Consultant Pay Abroad" data-sum="USA, Germany, UK, Singapore, UAE: reported ranges.">
+<h2>Experienced Consultant Pay Abroad</h2><p class="src">Not fresher pay. Usual route: several years in India first</p>
+<table class="t"><tr><th>Country</th><th>Reported range (per year)</th></tr>
+<tr><td class="k">USA</td><td>Median about $137k; most offers $105k to $190k</td></tr><tr><td class="k">Germany</td><td>€90k to €150k</td></tr><tr><td class="k">UK</td><td>£66k to £88k</td></tr><tr><td class="k">Singapore</td><td>SGD 85k to 130k</td></tr><tr><td class="k">UAE</td><td>AED 235k to 370k</td></tr></table>
+<p class="note">Visas and overseas jobs are not promised.</p>
+</article>
+
+<article class="tp" hidden data-t="5" data-title="What You Will Be Able to Do" data-sum="Outcomes and your next 12 weeks.">
+<h2>What You Will Be Able to Do</h2><p class="src">By the end of the course</p>
+<div class="cards"><div class="cd" style="background:#E6EBFF"><h3>Journal entries</h3><p>Post and reverse them.</p></div><div class="cd" style="background:#E1F5EE"><h3>Full cycles</h3><p>Run vendor and customer cycles.</p></div><div class="cd" style="background:#F1E4F8"><h3>ECC vs S/4HANA</h3><p>Explain the difference.</p></div><div class="cd" style="background:#FFF0D6"><h3>Month-end</h3><p>Close a month and read a Balance Sheet.</p></div></div>
+<div class="panel"><b>Your next 12 weeks</b><ul class="steps" style="margin-top:8px"><li>Weeks 1 to 7: learn and practise daily.</li><li>Weeks 8 to 10: integration and real-time project.</li><li>Weeks 11 to 12: resume and mock interviews.</li><li>Then: consider certification.</li></ul></div>
+<p class="note">The course gives skills and projects. Jobs come from practice, interviews and persistence.</p>
+</article>
+</div></div>
+
+<!-- ============ PAGE 6 ============ -->
+<div class="pg" data-pg="p6"><div class="wrap pagehead"><p class="eyebrow">AGENDA 6</p><h1>Recap and Q&amp;A</h1></div></div>
+<div class="pg" data-pg="p6" data-pgroup><div class="wrap">
+<article class="tp" hidden data-t="1" data-title="Quick Recap Quiz" data-sum="Five questions with instant feedback.">
+<h2>Quick Recap Quiz</h2><p class="src">Answer first, then see if you were right</p>
+<div id="qz"></div><p class="out" id="qz-sc"></p>
+</article>
+<article class="tp" hidden data-t="2" data-title="Thank You. Questions?" data-sum="Remember three things.">
+<h2>Thank You. Questions?</h2><p class="src">SAP is not just software. It connects the whole business.</p>
+<svg class="pic" viewBox="0 0 1000 260" role="img" aria-label="ERP one system shared data; FI records what happened; CO shows where and why">
+<g font-family="Space Grotesk,Arial" text-anchor="middle"><rect x="10" y="20" width="310" height="220" rx="22" fill="#3D5AFE"/><text x="165" y="100" font-size="52" font-weight="700" fill="#fff">ERP</text><text x="165" y="150" font-size="22" fill="#fff" font-family="Inter,Arial">One system, shared data</text>
+<rect x="345" y="20" width="310" height="220" rx="22" fill="#0E8F83"/><text x="500" y="100" font-size="52" font-weight="700" fill="#fff">FI</text><text x="500" y="150" font-size="22" fill="#fff" font-family="Inter,Arial">Records what happened</text>
+<rect x="680" y="20" width="310" height="220" rx="22" fill="#FF9F1C"/><text x="835" y="100" font-size="52" font-weight="700" fill="#0E1A3A">CO</text><text x="835" y="150" font-size="22" fill="#0E1A3A" font-family="Inter,Arial">Shows where and why</text></g></svg>
+<p class="lead">Next class: organisation structure in SAP FI.</p>
+</article>
+</div></div>
+</main>
+
+<div class="wrap pnav" id="pnav"></div>
+<footer><div class="wrap"><p><b>ACTE Technologies - SAP FICO</b></p></div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var inr=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
+
+/* Lab 1 */
+(function(){
+var S=[['Sales Order','Customer orders 100 bikes','Order saved once'],['Stores','Checks wheels and frames','Stock shown live'],['Purchase','Orders the shortage','PO raised from the shortage'],['Production','Assembly line builds 100 bikes','Material used is deducted'],['Quality','Inspects each batch','Passed batch released'],['Dispatch','Trucks leave for the dealer','Stock reduced, invoice ready'],['Accounts','Payment received','Cost, sales and profit posted']];
+var i=-1,tm=null,flow=$('#erp-flow');
+S.forEach(function(s,k){var d=document.createElement('div');d.className='st';d.id='st'+k;d.innerHTML='<b>'+(k+1)+'. '+s[0]+'</b>'+s[1];flow.appendChild(d)});
+function paint(){S.forEach(function(s,k){var d=$('#st'+k);d.className='st'+(k<i?' done':(k==i?' on':''))});
+var bar=$('#erp-bar');bar.classList.add('pulse');setTimeout(function(){bar.classList.remove('pulse')},350);
+if(i<0){$('#erp-sm').textContent='Waiting for the first order';$('#erp-out').textContent='Press Next to start.'}
+else{$('#erp-sm').textContent='ERP updated: '+S[i][2];$('#erp-out').textContent=i==S.length-1?'Done. Everyone saw the same live data.':'Step '+(i+1)+': '+S[i][0]+'. '+S[i][2]+'.'}
+$('#erp-next').disabled=i>=S.length-1}
+function next(){if(i<S.length-1){i++;paint()}else stop()}
+function stop(){if(tm){clearInterval(tm);tm=null}$('#erp-auto').textContent='Auto-run'}
+$('#erp-next').addEventListener('click',function(){stop();next()});
+$('#erp-auto').addEventListener('click',function(){if(tm){stop();return}if(i>=S.length-1)i=-1;this.textContent='Pause';next();tm=setInterval(next,1100)});
+$('#erp-reset').addEventListener('click',function(){stop();i=-1;paint()});
+paint();
+})();
+
+/* Lab 2 */
+(function(){
+var step=0;
+function v(){var p=+$('#je-p').value,r=+$('#je-g').value/100,c=+$('#je-c').value,g=Math.round(p*r);return{p:p,r:r,c:c,g:g,cg:g/2,t:p+g}}
+function entries(x){return[
+{n:'1. Order',who:'SD',lines:null,txt:'No accounting entry yet.'},
+{n:'2. Delivery',who:'SD + MM',lines:[['Dr','Cost of goods sold',x.c],['Cr','Inventory',x.c]]},
+{n:'3. Invoice',who:'SD → FI',lines:[['Dr','Customer',x.t],['Cr','Sales',x.p],['Cr','Output CGST',x.cg],['Cr','Output SGST',x.cg]]},
+{n:'4. Payment',who:'FI',lines:[['Dr','Bank',x.t],['Cr','Customer',x.t]]}]}
+function paint(){var x=v();$('#je-pv').textContent=inr(x.p);$('#je-cv').textContent=inr(x.c);
+var E=entries(x),h='',dr=0,cr=0;
+for(var k=0;k<step;k++){var e=E[k];h+='<div class="je"><b>'+e.n+'</b> <span class="muted">'+e.who+'</span>';
+if(e.lines){e.lines.forEach(function(l){if(l[0]=='Dr')dr+=l[2];else cr+=l[2];h+='<div class="l'+(l[0]=='Cr'?' cr':'')+'"><span>'+l[0]+' '+l[1]+'</span><span>'+inr(l[2])+'</span></div>'})}else h+='<div class="muted">'+e.txt+'</div>';h+='</div>'}
+$('#je-list').innerHTML=h||'<p class="muted" style="color:var(--body)">Press Next step to post the first stage.</p>';
+$('#je-chk').innerHTML=step?('Debits '+inr(dr)+' = Credits '+inr(cr)+' <span class="ok" style="color:var(--green)">'+(dr===cr?'✓ balanced':'✗ check')+'</span>'):'';
+$('#je-sum').textContent='Customer pays '+inr(x.t)+'. Store income is '+inr(x.p)+'. GST '+inr(x.g)+' goes to the government. Gross margin '+inr(x.p-x.c)+'.';
+$('#je-next').disabled=step>=4}
+['#je-p','#je-g','#je-c'].forEach(function(s){$(s).addEventListener('input',paint)});
+$('#je-next').addEventListener('click',function(){if(step<4){step++;paint()}});
+$('#je-reset').addEventListener('click',function(){step=0;paint()});
+paint();
+})();
+
+/* Lab 3 */
+(function(){
+function paint(){var n=+$('#co-n').value,m=+$('#co-m').value,sales=n*50000,cost=n*40000,gm=sales-cost,exp=40000+25000+m,pr=gm-exp;
+$('#co-nv').textContent=n+' laptops';$('#co-mv').textContent=inr(m);
+var mx=Math.max(sales,1);function bar(l,v,c){return '<div class="bar" style="width:'+Math.max(10,Math.min(100,Math.abs(v)/mx*100))+'%;background:'+c+'">'+l+' '+inr(v)+'</div>'}
+$('#co-bars').innerHTML=bar('Sales',sales,'#3D5AFE')+bar('Cost of goods',cost,'#6A1B9A')+bar('Gross margin',gm,'#0E8F83')+bar('Salaries',40000,'#E08600')+bar('Rent',25000,'#E08600')+bar('Marketing',m,'#E08600');
+$('#co-out').textContent='Profit centre result: '+inr(gm)+' − '+inr(exp)+' = '+inr(pr)+(pr<0?' (loss)':'');
+$('#co-out').style.color=pr<0?'var(--red)':'var(--green)';
+$('#co-q').textContent=pr<=0?'No profit left. Manager question: which cost can we reduce next month?':'Manager question: which cost can we reduce next month?'}
+['#co-n','#co-m'].forEach(function(s){$(s).addEventListener('input',paint)});paint();
+})();
+
+/* Lab 4 */
+(function(){
+var mode='e',tm=[];
+var T=[['BKPF / BSEG','Finance copy'],['COEP','Controlling copy'],['FAGLFLEXA','Ledger copy'],['ANEP','Assets copy']],V=['Finance','Controlling','Ledger','Assets'];
+function build(){var h='';if(mode=='e'){T.forEach(function(t,i){h+='<div class="nbx k'+i+'" id="nb'+i+'">'+t[0]+'<small>'+t[1]+'</small></div>'})}
+else{var ch='';V.forEach(function(x,i){ch+='<span class="chip k'+i+'">'+x+' view</span>'});h='<div class="nbx big1" id="nb0">ACDOCA<small>One Universal Journal record</small><div class="chips">'+ch+'</div></div>'}
+$('#s4-t').innerHTML=h;$('#s4-st').textContent=mode=='e'?'ECC: one posting is copied into 4 places.':'S/4HANA: one posting is saved once.'}
+function post(){tm.forEach(clearTimeout);build();var n=mode=='e'?4:1;for(var i=0;i<n;i++){(function(i){tm.push(setTimeout(function(){$('#nb'+i).classList.add('hit')},350*i))})(i)}
+tm.push(setTimeout(function(){$('#s4-st').textContent=mode=='e'?'4 copies saved. At month-end the team must match finance and controlling (reconciliation).':'1 record saved. Finance, controlling and assets all read it. No reconciliation needed.'},350*n+200))}
+Array.prototype.forEach.call(document.querySelectorAll('#s4-m button'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');tm.forEach(clearTimeout);Array.prototype.forEach.call(document.querySelectorAll('#s4-m button'),function(x){x.setAttribute('aria-pressed',x===b)});build()})});
+$('#s4-post').addEventListener('click',post);build();
+})();
+
+/* Lab 5 */
+(function(){
+var at=0,bad=false;
+var M=['New GST rate: configure it in DEV first.','Transported to QAS. Testers check the change here.','Transported to PRD. The change is live for real users, safely tested.'];
+function paint(){for(var k=0;k<3;k++){var d=$('#sy'+k);d.className='sx'+(bad&&k==2?' bad':(k==at?(at==2?' live':' here'):''))}
+$('#sy-st').textContent=bad?'A wrong setting here hits live users and real money. Always go DEV, then QAS, then PRD.':M[at];
+$('#sy-next').disabled=at>=2}
+$('#sy-next').addEventListener('click',function(){bad=false;if(at<2)at++;paint()});
+$('#sy-bad').addEventListener('click',function(){bad=true;paint()});
+$('#sy-reset').addEventListener('click',function(){at=0;bad=false;paint()});
+paint();
+})();
+
+/* Lab 6 */
+(function(){
+var t1,t2;
+$('#h-go').addEventListener('click',function(){var a=$('#hd'),b=$('#hr');clearTimeout(t1);clearTimeout(t2);a.style.transition='none';b.style.transition='none';a.style.width='0';b.style.width='0';void a.offsetWidth;
+a.style.transition='width 2800ms linear';b.style.transition='width 350ms linear';a.style.width='100%';b.style.width='100%';
+$('#h-st').textContent='Running…';
+t2=setTimeout(function(){$('#h-st').textContent='HANA answered first. The disk is still walking to the godown.'},400);
+t1=setTimeout(function(){$('#h-st').textContent='Both done. Memory (counter) wins, so posting and reports wait less.'},2900)});
+})();
+
+/* Careers */
+(function(){
+var P={f:{t:'Functional (this is usually SAP FICO)',d:'The doctor: understands the business problem and configures SAP.',e:'Real example: client wants GST posted automatically, so you set up tax codes and account determination.',c:10,r:true,areas:'FICO, MM, SD, PP, HCM, EWM'},
+t:{t:'Techno-functional',d:'The bridge: configures, debugs and writes specs for developers.',e:'Real example: a GST report shows a wrong amount, so you find the logic gap and brief the developer.',c:55,areas:'FICO + ABAP, MM + Fiori'},
+x:{t:'Technical',d:'The engineer: writes code, builds apps and interfaces.',e:'Real example: client needs a custom ageing report, so you build it in ABAP or as a Fiori app.',c:100,areas:'ABAP, UI5, BASIS, BTP, Security'}};
+var btns=document.querySelectorAll('.path');
+Array.prototype.forEach.call(btns,function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-p'),p=P[k];
+Array.prototype.forEach.call(btns,function(x){x.className='path'+(x===b?' sel':'')+(x.getAttribute('data-p')=='f'&&x!==b?' rec':'')});
+$('#pathbox').innerHTML='<h3 style="margin-bottom:6px">'+p.t+'</h3><p>'+p.d+'</p><p class="muted" style="margin-top:6px">'+p.e+'</p><p class="muted">Areas: '+p.areas+'</p><div class="gauge"><i style="width:'+p.c+'%"></i></div><p class="note" style="margin:0">Coding needed: '+(p.c<20?'little or none':(p.c<80?'basic to medium':'core skill'))+'. Best match for SAP FICO is highlighted in green.</p>'})});
+})();
+
+/* Pay ladder */
+(function(){
+var L=[['Fresher','0-1 yr','3.5 to 6',6,'Associate Consultant: support tickets, testing, documents'],['1-3 yrs','1 to 3 years','5 to 9',9,'Consultant in the making: configure and test small changes'],['3-5 yrs','3 to 5 years','8 to 14',14,'Consultant: own a module, configure and test'],['5-8 yrs','5 to 8 years','12 to 20',20,'Senior Consultant: lead workstreams and workshops'],['8-12 yrs','8 to 12 years','18 to 30+',30,'Lead or Manager: run teams and delivery'],['Architect','12+ years','30 to 50+',50,'Solution Architect: design finance transformation']];
+var h='';L.forEach(function(l,i){h+='<button type="button" class="row" data-i="'+i+'"><b>'+l[0]+'</b><span>'+l[1]+'</span><span class="muted">₹'+l[2]+' LPA</span></button>'});
+$('#lad').innerHTML=h;
+function pick(i){var l=L[i];Array.prototype.forEach.call(document.querySelectorAll('#lad .row'),function(r,k){r.className='row'+(k==i?' sel':'')});
+$('#lad-role').textContent=l[1]+' of experience';$('#lad-lpa').textContent='₹'+l[2];$('#lad-g').style.width=Math.min(100,l[3]/50*100)+'%';$('#lad-do').textContent=l[4]+'. Side paths: Central Finance, FP&A, Treasury, data migration, freelance consulting.'}
+Array.prototype.forEach.call(document.querySelectorAll('#lad .row'),function(r){r.addEventListener('click',function(){pick(+r.getAttribute('data-i'))})});
+pick(0);
+})();
+
+/* Quiz */
+(function(){
+var Q=[['What does ERP do in our marriage hall example?',['One entry shared by all departments','Prints the invitations','Cooks the food','Replaces the manager'],0,'Sales, stores, purchase and accounts all see the same booking data.'],
+['FI or CO: which one tells the manager where money was spent?',['FI','CO','Both are identical','Neither'],1,'CO shows where and why. FI records what happened for outsiders.'],
+['A ₹50,000 laptop is sold with 18% GST. How much does the customer pay?',['₹50,000','₹54,500','₹59,000','₹68,000'],2,'50,000 + 9,000 GST = ₹59,000. The 9,000 goes to the government.'],
+['Which S/4HANA table is called the Universal Journal?',['BKPF','COEP','ANEP','ACDOCA'],3,'ACDOCA holds finance, controlling and asset line items in one place.'],
+['Until when is SAP ECC in mainstream support?',['31 Dec 2025','31 Dec 2027','31 Dec 2030','31 Dec 2040'],1,'ECC mainstream support ends on 31 December 2027.']];
+var sc=0,ans=0,box=$('#qz');
+Q.forEach(function(q,qi){var d=document.createElement('div');d.className='q';var h='<h3>'+(qi+1)+'. '+q[0]+'</h3>';q[1].forEach(function(o,oi){h+='<button type="button" class="opt" data-q="'+qi+'" data-o="'+oi+'">'+o+'</button>'});h+='<p class="fb" id="fb'+qi+'"></p>';d.innerHTML=h;box.appendChild(d)});
+box.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o'),q=Q[qi];
+var sib=box.querySelectorAll('.opt[data-q="'+qi+'"]');if(sib[0].disabled)return;
+Array.prototype.forEach.call(sib,function(s,k){s.disabled=true;if(k==q[2])s.classList.add('right');else if(s===b)s.classList.add('wrong')});
+$('#fb'+qi).textContent=(oi==q[2]?'Correct. ':'Not quite. ')+q[3];if(oi==q[2])sc++;ans++;
+if(ans==Q.length)$('#qz-sc').textContent='Score: '+sc+' out of '+Q.length+(sc==Q.length?'. Perfect!':'. Try the labs again and retake.')});
+})();
+})();
+
+/* ===== topic navigation and extra interactions ===== */
+(function(){
+var q=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var T={p1:'Understand SAP',p2:'FICO in action',p3:'Why now',p4:'Careers and course',p5:'Jobs and salary',p6:'Recap and Q&A'},O=['p1','p2','p3','p4','p5','p6'];
+
+/* marriage hall */
+(function(){
+var g=q('#mh-g'),t=q('#mh-t');
+var N=[['Sales','Own software','#3D5AFE'],['Stores','Paper register','#0E8F83'],['Purchase','Excel sheet','#6A1B9A'],['Accounts','Tally','#E08600']];
+var Y=[['1. Sales','Books 500 guests','#3D5AFE'],['2. Stores','Checks rice stock','#0E8F83'],['3. Purchase','Orders the shortage','#6A1B9A'],['4. Accounts','Records advance and bill','#E08600']];
+function box(x,y,w,h,c,a,b,tc){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(y+h/2-4)+'" font-size="26" font-weight="700" fill="'+(tc||'#fff')+'" text-anchor="middle" font-family="Space Grotesk,Arial">'+a+'</text><text x="'+(x+w/2)+'" y="'+(y+h/2+26)+'" font-size="18" fill="'+(tc||'#fff')+'" text-anchor="middle">'+b+'</text>'}
+function draw(m){var h='';
+if(m=='n'){N.forEach(function(n,i){h+=box(30+i*245,70,215,120,n[2],n[0],n[1])});
+h+='<text x="500" y="250" font-size="26" font-weight="700" fill="#B3261E" text-anchor="middle" font-family="Space Grotesk,Arial">Same details typed again and again</text><text x="500" y="300" font-size="22" fill="#0E1A3A" text-anchor="middle">Month-end: match by hand</text>';
+t.textContent='Four separate tools, so four times the typing and a lot of matching.'}
+else{h+='<rect x="30" y="150" width="940" height="80" rx="16" fill="#0E1A3A"/><text x="500" y="200" font-size="30" font-weight="700" fill="#fff" text-anchor="middle" font-family="Space Grotesk,Arial">ONE ERP · shared data in real time</text>';
+Y.forEach(function(n,i){h+=box(30+i*245,20,215,100,n[2],n[0],n[1])});
+h+='<text x="500" y="300" font-size="22" fill="#0B7A43" font-weight="700" text-anchor="middle">Month-end: far less manual matching</text>';
+t.textContent='Enter once, every department sees it.'}
+g.innerHTML=h}
+qa('#mh-m button').forEach(function(b){b.addEventListener('click',function(){qa('#mh-m button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw(b.getAttribute('data-m'))})});
+draw('n');
+})();
+
+/* six reasons */
+(function(){
+var R=[['High demand','ECC migrations need S/4HANA finance skills.','#E6EBFF'],['Finance + technology','Bridge between accountants and IT.','#E1F5EE'],['Mostly configuration','Business logic and settings, not heavy coding.','#F1E4F8'],['Global work','SAP runs worldwide, so skills travel.','#FFF0D6'],['Certification path','Associate exams are available in finance.','#E6F6EC'],['Many entry doors','Support, consultant, or finance roles using SAP.','#FDECEA']];
+q('#six').innerHTML=R.map(function(r,i){return '<div class="cd" style="background:'+r[2]+'"><span class="tag">'+(i+1)+'</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div>'}).join('');
+})();
+
+/* ECC days */
+(function(){var d=Math.ceil((new Date(2027,11,31)-new Date())/86400000);q('#dl').textContent=d>0?d.toLocaleString('en-IN')+' days':'Deadline reached'})();
+
+/* life of a consultant */
+(function(){
+var S=[['Learner','SAP basics, org structure, General Ledger'],['Practitioner','AP, AR, Assets, Bank, Tax'],['Consultant','CO, integration, configuration, closing'],['Next level','Real-time project, and the climb continues']],i=0,tm=null,box=q('#life');
+box.innerHTML=S.map(function(s,k){return '<button type="button" data-k="'+k+'"><b>'+(k+1)+'. '+s[0]+'</b>'+s[1]+'</button>'}).join('');
+function paint(){qa('#life button').forEach(function(b,k){b.className=k<i?'done':(k==i?'on':'')});q('#life-t').textContent=S[i][0]+': '+S[i][1]}
+function stop(){if(tm){clearInterval(tm);tm=null}q('#life-play').textContent='Play'}
+qa('#life button').forEach(function(b){b.addEventListener('click',function(){stop();i=+b.getAttribute('data-k');paint()})});
+q('#life-play').addEventListener('click',function(){if(tm){stop();return}i=0;paint();this.textContent='Pause';tm=setInterval(function(){if(i<3){i++;paint()}else stop()},1300)});
+paint();
+})();
+
+/* router */
+var cur={pg:'home',t:null};
+function setup(){qa('[data-pgroup]').forEach(function(gp){var pgn=gp.getAttribute('data-pg'),w=q('.wrap',gp),arts=qa('article.tp',w),L=document.createElement('div');L.className='tcards';L.setAttribute('data-list',pgn);
+L.innerHTML=arts.map(function(a,i){return '<button type="button" class="tcard" data-go="'+pgn+'/'+a.getAttribute('data-t')+'"><span class="no">'+(i+1)+'</span><h3>'+a.getAttribute('data-title')+'</h3><p class="muted">'+a.getAttribute('data-sum')+'</p><span class="go">Open example →</span></button>'}).join('');
+w.insertBefore(L,w.firstChild)});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){location.hash='#'+b.getAttribute('data-go')}})}
+function go(){var h=(location.hash||'#home').slice(1).split('/'),p=h[0],t=h[1]||null;if(p!=='home'&&!T[p]){p='home';t=null}
+cur.pg=p;cur.t=t;
+qa('.pg').forEach(function(e){var on=e.getAttribute('data-pg')===p;if(on&&e.hasAttribute('data-pgroup')){}else if(on&&t&&p!=='home'){on=false}e.classList.toggle('show',on)});
+qa('.links a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('data-n')===p)});
+qa('article.tp').forEach(function(a){a.hidden=true});
+qa('.tcards').forEach(function(l){l.style.display='none'});
+var n=q('#pnav'),x='';
+if(p==='home'){x='<a class="btn" href="#p1">Start: '+T.p1+'</a>'}
+else{var gp=q('[data-pgroup][data-pg="'+p+'"]');
+ if(t){var art=q('article[data-t="'+t+'"]',gp);if(art)art.hidden=false;
+  var arts=qa('article.tp',gp),ix=arts.indexOf(art);
+  x='<a class="btn lt" href="#'+p+'">← All topics</a>';
+  if(ix>0)x+='<a class="btn lt" data-go="'+p+'/'+arts[ix-1].getAttribute('data-t')+'" href="javascript:void(0)">← '+arts[ix-1].getAttribute('data-title')+'</a>';
+  if(ix<arts.length-1)x+='<a class="btn" data-go="'+p+'/'+arts[ix+1].getAttribute('data-t')+'" href="javascript:void(0)">Next: '+arts[ix+1].getAttribute('data-title')+' →</a>';
+  else if(O.indexOf(p)<O.length-1)x+='<a class="btn" href="#'+O[O.indexOf(p)+1]+'">Next agenda: '+T[O[O.indexOf(p)+1]]+' →</a>';
+ }else{var l=q('.tcards[data-list="'+p+'"]');if(l)l.style.display='';
+  var i=O.indexOf(p);x=(i>0?'<a class="btn lt" href="#'+O[i-1]+'">← '+T[O[i-1]]+'</a>':'<a class="btn lt" href="#home">← Home</a>')+(i<O.length-1?'<a class="btn" href="#'+O[i+1]+'">'+T[O[i+1]]+' →</a>':'')}}
+n.innerHTML=x;window.scrollTo(0,0)}
+setup();window.addEventListener('hashchange',go);go();
+})();
+
+</script>
+</body>
+</html>
